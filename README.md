@@ -1,50 +1,78 @@
-# Welcome to your Expo app 👋
+# Farmer App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Expo (SDK 53) app with Expo Router and Appwrite.
 
-## Get started
+## Prerequisites
+
+- Node.js 18+ and npm (or yarn/pnpm)
+- Android Studio (for Android builds/emulator)
+- JDK 17 (for native Android builds with `expo run:android`)
+
+## Setup
 
 1. Install dependencies
 
-   ```bash
-   npm install
-   ```
+    ```bash
+    npm install
+    # or
+    yarn
+    # or
+    pnpm install
+    ```
 
-2. Start the app
+2. Create environment file (.env at project root)
 
-   ```bash
-   npx expo start
-   ```
+    ```bash
+    # EXPO_PUBLIC_ variables are automatically loaded by Expo
+    # Fill these with your Appwrite credentials
 
-In the output, you'll find options to open the app in a
+    EXPO_PUBLIC_APPWRITE_ENDPOINT=https://<your-appwrite-endpoint>/v1
+    EXPO_PUBLIC_APPWRITE_PROJECT_ID=<your-project-id>
+    EXPO_PUBLIC_APPWRITE_BUCKET_ID=<your-bucket-id>
+    EXPO_PUBLIC_APPWRITE_DATABASE_ID=<your-database-id>
+    EXPO_PUBLIC_APPWRITE_FARMER_COLLECTION_ID=<your-farmer-collection-id>
+    ```
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Notes:
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- Only EXPO_PUBLIC_ variables are available in the app at runtime.
+- Restart the dev server after changing .env.
 
-## Get a fresh project
+## Scripts
 
-When you're ready, run:
+- Start Metro and open in Expo (QR/Emulator/Simulator)
 
-```bash
-npm run reset-project
-```
+    ```bash
+    npm run start
+    # or: npx expo start
+    ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+- Android (runs native build, installs on emulator/device)
 
-## Learn more
+    ```bash
+    npm run android
+    ```
 
-To learn more about developing your project with Expo, look at the following resources:
+- iOS (on macOS with Xcode)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+    ```bash
+    npm run ios
+    ```
 
-## Join the community
+- Web (React DOM)
 
-Join our community of developers creating universal apps.
+    ```bash
+    npm run web
+    ```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Lint
+
+    ```bash
+    npm run lint
+    ```
+
+- Reset to a fresh starter
+
+    ```bash
+    npm run reset-project
+    ```
