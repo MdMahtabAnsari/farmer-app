@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "farmer-app",
+    "name": "AGORA",
     "slug": "farmer-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -16,7 +16,13 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.mdmahtabansari.farmerapp",
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -37,6 +43,12 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "b863d6e3-f249-4274-8569-41a5c6d61f41"
+      }
     }
   }
 }
